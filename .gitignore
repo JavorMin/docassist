@@ -1,0 +1,12 @@
+# secrets
+.env
+# runtime data, caches, builds
+data/
+*.log
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+eval/.index/
+web/node_modules/
+web/dist/

@@ -1,0 +1,2325 @@
+{
+  "config": {
+    "mode": "hybrid",
+    "chunk_size": 1600,
+    "top_k": 8,
+    "answers": "offline",
+    "abstain_threshold": 0.82,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "rerank_model": null,
+    "prompt_version": "2026-12-11.1",
+    "n_cases": 55
+  },
+  "retrieval": {
+    "recall@8": 1.0,
+    "recall@3": 1.0,
+    "mrr@20": 1.0,
+    "any_gold_page@8": 1.0
+  },
+  "citations": {
+    "answers_citing_a_gold_page": 1.0,
+    "citation_page_precision": 0.913,
+    "conflict_both_versions_cited": 1.0
+  },
+  "answers": {
+    "keyfact_correct": 0.938
+  },
+  "abstention": {
+    "unanswerable_refused": "7/7",
+    "false_refusal_rate": 0.0
+  },
+  "ops": {
+    "dense_ms_p50": 8.5,
+    "keyword_ms_p50": 3.1,
+    "fuse_ms_p50": 2.8,
+    "retrieve_ms_p50": 14.6,
+    "generate_ms_p50": 12.7,
+    "total_ms_p50": 45.9,
+    "dense_ms_p95": 10.5,
+    "keyword_ms_p95": 5.4,
+    "fuse_ms_p95": 3.5,
+    "retrieve_ms_p95": 21.9,
+    "generate_ms_p95": 24.6,
+    "total_ms_p95": 59.9,
+    "input_tokens_mean": 0.0,
+    "output_tokens_mean": 0.0,
+    "cost_usd_per_question": 0.0
+  },
+  "errors": [],
+  "grader_sanity": {
+    "gold_answers_pass": 1.0,
+    "empty_answers_fail": 1.0,
+    "i_dont_know_fails": 1.0
+  },
+  "calibration": {
+    "best_dense_answerable_min": 0.8326,
+    "best_dense_unanswerable_max": 0.8362,
+    "best_dense_unanswerable": [
+      0.7663,
+      0.7975,
+      0.8019,
+      0.8129,
+      0.8168,
+      0.8183,
+      0.8362
+    ]
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "type": "multi",
+      "question": "What is the refund policy?",
+      "key_facts": [
+        "30 days",
+        "14 days"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 4
+        },
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 12
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 4: Customers may return any standard catalogue item for a full refund within 30 days of the delivery date. The item must be unused and returned in its original packaging together with the order number or delivery note. Refunds are paid to the original payment method within 5 working days of the returned item passing inspection. [1]\nacme_customer_service_handbook_2025.pdf, p. 12: Digital products, such as software licences and e-learning courses, are an exception to the 30-day refund window described in section 2.3. A digital product can be refunded within 14 days of purchase, and only if it has not been downloaded or activated. Once a licence key has been activated the purchase is final. [2]",
+      "abstained": false,
+      "best_dense": 0.8622394338150077,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          4
+        ],
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          12
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.3,
+        "keyword_ms": 3.1,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 14.4,
+        "generate_ms": 17.0,
+        "total_ms": 45.9
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q002",
+      "type": "multi",
+      "question": "How many days of annual leave do employees get, and how many unused days can they carry over?",
+      "key_facts": [
+        "25 days",
+        "5 days"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 6
+        },
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 7
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 7: Up to 5 days of unused annual leave can be carried over into the next holiday year, and carried-over days must be taken by the end of March. Any other unused leave is lost unless the line manager agreed otherwise in writing. [1]",
+      "abstained": false,
+      "best_dense": 0.879089533854148,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          7
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": false,
+      "timings": {
+        "dense_ms": 10.2,
+        "keyword_ms": 3.4,
+        "fuse_ms": 3.3,
+        "retrieve_ms": 16.9,
+        "generate_ms": 12.3,
+        "total_ms": 42.7
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q003",
+      "type": "multi",
+      "question": "What does the ergonomic office chair cost, and how long is the warranty on office furniture?",
+      "key_facts": [
+        "£149",
+        "24-month|24 months"
+      ],
+      "gold": [
+        {
+          "document": "acme_product_catalogue_2025.pdf",
+          "page": 23
+        },
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 15
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_product_catalogue_2025.pdf, p. 23: ACME-CHAIR-ERGO Ergonomic office chair with adjustable lumbar support. Price: £149.00 excluding VAT. [1]\nacme_customer_service_handbook_2025.pdf, p. 15: Hand and power tools sold by Acme carry a 12-month warranty against manufacturing defects. Office furniture carries a 24-month warranty. Warranty claims require proof of purchase and are assessed by the returns team before a repair, replacement or credit is offered. [2]",
+      "abstained": false,
+      "best_dense": 0.8664406498286563,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_product_catalogue_2025.pdf",
+          23
+        ],
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          15
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 10.1,
+        "keyword_ms": 3.3,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 16.4,
+        "generate_ms": 17.9,
+        "total_ms": 48.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q004",
+      "type": "multi",
+      "question": "What is the maximum weight one person may lift, and how high may pallets be loaded in racking?",
+      "key_facts": [
+        "25 kg",
+        "1.8 metres"
+      ],
+      "gold": [
+        {
+          "document": "acme_health_safety_manual.pdf",
+          "page": 14
+        },
+        {
+          "document": "acme_warehouse_operations_manual.pdf",
+          "page": 13
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_warehouse_operations_manual.pdf, p. 13: Pallets stored in racking must not be loaded higher than 1.8 metres, including the pallet itself. [1]\nacme_health_safety_manual.pdf, p. 14: No employee should lift more than 25 kg without mechanical assistance or a second person. [2]",
+      "abstained": false,
+      "best_dense": 0.8518935810473759,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_warehouse_operations_manual.pdf",
+          13
+        ],
+        [
+          "acme_health_safety_manual.pdf",
+          14
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.9,
+        "keyword_ms": 3.1,
+        "fuse_ms": 3.1,
+        "retrieve_ms": 16.2,
+        "generate_ms": 16.8,
+        "total_ms": 47.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q005",
+      "type": "multi",
+      "question": "Within what time must accidents and personal data breaches be reported?",
+      "key_facts": [
+        "24 hours"
+      ],
+      "gold": [
+        {
+          "document": "acme_health_safety_manual.pdf",
+          "page": 41
+        },
+        {
+          "document": "acme_data_protection_policy.pdf",
+          "page": 14
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_data_protection_policy.pdf, p. 14: Any suspected personal data breach must be reported to the Data Protection Officer immediately, and in any case within 24 hours of discovery. [1]\nacme_health_safety_manual.pdf, p. 41: Every accident or near miss must be reported to the site safety officer within 24 hours using the incident form. [2]",
+      "abstained": false,
+      "best_dense": 0.8452570127252489,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_data_protection_policy.pdf",
+          14
+        ],
+        [
+          "acme_health_safety_manual.pdf",
+          41
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.6,
+        "keyword_ms": 2.8,
+        "fuse_ms": 1.9,
+        "retrieve_ms": 14.2,
+        "generate_ms": 27.5,
+        "total_ms": 58.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q006",
+      "type": "multi",
+      "question": "What are the customer service desk hours on weekdays, and how quickly are complaints resolved?",
+      "key_facts": [
+        "8:00 to 18:00",
+        "10 working days"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 21
+        },
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 9
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 9: Every customer complaint must be acknowledged within 2 working days and resolved within 10 working days. If a complaint cannot be resolved in that time, the customer service team leader writes to the customer with a new target date and the reason for the delay. [1]",
+      "abstained": false,
+      "best_dense": 0.8806493197805689,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          9
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": false,
+      "timings": {
+        "dense_ms": 9.2,
+        "keyword_ms": 2.8,
+        "fuse_ms": 2.6,
+        "retrieve_ms": 14.6,
+        "generate_ms": 11.0,
+        "total_ms": 40.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q007",
+      "type": "multi",
+      "question": "What is the employer pension contribution and how large is the yearly training budget?",
+      "key_facts": [
+        "5%",
+        "£800"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 31
+        },
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 52
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 52: Each employee has an individual training budget of £800 per year for courses, books and certifications. Requests above that amount need approval from the department head. [1]\nacme_employee_handbook_2025.pdf, p. 31: Acme pays an employer pension contribution of 5% of qualifying earnings into the company scheme. Employees contribute at least 3%, and may choose a higher rate at any time. [2]",
+      "abstained": false,
+      "best_dense": 0.8454316878044802,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          52
+        ],
+        [
+          "acme_employee_handbook_2025.pdf",
+          31
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.9,
+        "keyword_ms": 5.4,
+        "fuse_ms": 2.5,
+        "retrieve_ms": 15.8,
+        "generate_ms": 23.8,
+        "total_ms": 56.5
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q008",
+      "type": "multi",
+      "question": "How long do customers have to report damaged items, and how quickly does the warehouse inspect returned goods?",
+      "key_facts": [
+        "48 hours",
+        "3 working days"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 30
+        },
+        {
+          "document": "acme_warehouse_operations_manual.pdf",
+          "page": 44
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 30: Customers must report damaged or missing items within 48 hours of delivery, with photographs of the packaging and the damage. Reports made after 48 hours are handled as warranty claims instead. [1]\nacme_customer_service_handbook_2025.pdf, p. 4: Customers may return any standard catalogue item for a full refund within 30 days of the delivery date. The item must be unused and returned in its original packaging together with the order number or delivery note. Refunds are paid to the original payment method within 5 working days of the returned item passing inspection. [2]",
+      "abstained": false,
+      "best_dense": 0.8900372250919191,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          30
+        ],
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          4
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": false,
+      "timings": {
+        "dense_ms": 8.7,
+        "keyword_ms": 3.0,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 14.7,
+        "generate_ms": 39.9,
+        "total_ms": 69.9
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q009",
+      "type": "conflict",
+      "question": "What is the daily meal allowance for business travel?",
+      "key_facts": [
+        "£35",
+        "£25"
+      ],
+      "gold": [
+        {
+          "document": "acme_travel_expenses_policy_2025.pdf",
+          "page": 5
+        },
+        {
+          "document": "acme_travel_expenses_policy_2021.pdf",
+          "page": 4
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_travel_expenses_policy_2021.pdf, p. 4: Employees travelling on company business can claim a meal allowance of up to £25 per day, supported by receipts. [1]\nacme_travel_expenses_policy_2025.pdf, p. 5: Employees travelling on company business can claim a meal allowance of up to £35 per day, supported by receipts. [2]",
+      "abstained": false,
+      "best_dense": 0.8684462654984321,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_travel_expenses_policy_2021.pdf",
+          4
+        ],
+        [
+          "acme_travel_expenses_policy_2025.pdf",
+          5
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 3.0,
+        "fuse_ms": 2.2,
+        "retrieve_ms": 13.4,
+        "generate_ms": 16.5,
+        "total_ms": 54.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q010",
+      "type": "conflict",
+      "question": "What is the mileage rate for business journeys in a private car?",
+      "key_facts": [
+        "45p",
+        "40p"
+      ],
+      "gold": [
+        {
+          "document": "acme_travel_expenses_policy_2025.pdf",
+          "page": 8
+        },
+        {
+          "document": "acme_travel_expenses_policy_2021.pdf",
+          "page": 7
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_travel_expenses_policy_2025.pdf, p. 8: Business journeys in a private car are reimbursed at 45p per mile for the first 10,000 miles in the tax year. [1]\nacme_travel_expenses_policy_2021.pdf, p. 7: Business journeys in a private car are reimbursed at 40p per mile. [2]\nacme_employee_handbook_2025.pdf, p. 31: Acme pays an employer pension contribution of 5% of qualifying earnings into the company scheme. Employees contribute at least 3%, and may choose a higher rate at any time. [3]",
+      "abstained": false,
+      "best_dense": 0.8639688632288838,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_travel_expenses_policy_2025.pdf",
+          8
+        ],
+        [
+          "acme_travel_expenses_policy_2021.pdf",
+          7
+        ],
+        [
+          "acme_employee_handbook_2025.pdf",
+          31
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.6666666666666666,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.6,
+        "keyword_ms": 19.1,
+        "fuse_ms": 2.8,
+        "retrieve_ms": 30.5,
+        "generate_ms": 25.0,
+        "total_ms": 69.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q011",
+      "type": "conflict",
+      "question": "What is the maximum hotel rate per night in London?",
+      "key_facts": [
+        "£140",
+        "£120"
+      ],
+      "gold": [
+        {
+          "document": "acme_travel_expenses_policy_2025.pdf",
+          "page": 11
+        },
+        {
+          "document": "acme_travel_expenses_policy_2021.pdf",
+          "page": 10
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_travel_expenses_policy_2021.pdf, p. 10: Hotel costs are reimbursed up to £120 per night in London and up to £85 per night elsewhere in the UK. [1]\nacme_travel_expenses_policy_2025.pdf, p. 11: Hotel costs are reimbursed up to £140 per night in London and up to £95 per night elsewhere in the UK, including breakfast. [2]\nacme_employee_handbook_2025.pdf, p. 31: Acme pays an employer pension contribution of 5% of qualifying earnings into the company scheme. Employees contribute at least 3%, and may choose a higher rate at any time. [3]",
+      "abstained": false,
+      "best_dense": 0.8368050129519073,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_travel_expenses_policy_2021.pdf",
+          10
+        ],
+        [
+          "acme_travel_expenses_policy_2025.pdf",
+          11
+        ],
+        [
+          "acme_employee_handbook_2025.pdf",
+          31
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.6666666666666666,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.2,
+        "keyword_ms": 2.1,
+        "fuse_ms": 2.2,
+        "retrieve_ms": 11.6,
+        "generate_ms": 23.0,
+        "total_ms": 48.2
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q012",
+      "type": "conflict",
+      "question": "What is the deadline for submitting expense claims?",
+      "key_facts": [
+        "60 days",
+        "90 days"
+      ],
+      "gold": [
+        {
+          "document": "acme_travel_expenses_policy_2025.pdf",
+          "page": 13
+        },
+        {
+          "document": "acme_travel_expenses_policy_2021.pdf",
+          "page": 12
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_travel_expenses_policy_2021.pdf, p. 12: Expense claims must be submitted within 90 days of the date the cost was incurred. [1]\nacme_travel_expenses_policy_2025.pdf, p. 13: A receipt is required for every expense above £10. Expense claims must be submitted within 60 days of the date the cost was incurred; later claims are not paid. [2]",
+      "abstained": false,
+      "best_dense": 0.8852124277598619,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_travel_expenses_policy_2021.pdf",
+          12
+        ],
+        [
+          "acme_travel_expenses_policy_2025.pdf",
+          13
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.5,
+        "keyword_ms": 4.2,
+        "fuse_ms": 2.7,
+        "retrieve_ms": 15.4,
+        "generate_ms": 18.3,
+        "total_ms": 49.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q013",
+      "type": "conflict",
+      "question": "Above what total trip cost is a director's approval required?",
+      "key_facts": [
+        "£1,000",
+        "£500"
+      ],
+      "gold": [
+        {
+          "document": "acme_travel_expenses_policy_2025.pdf",
+          "page": 15
+        },
+        {
+          "document": "acme_travel_expenses_policy_2021.pdf",
+          "page": 14
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_travel_expenses_policy_2021.pdf, p. 14: Any trip with an estimated total cost above £500 must be approved in advance by a director. [1]\nacme_travel_expenses_policy_2025.pdf, p. 15: Any trip with an estimated total cost above £1,000 must be approved in advance by a director. [2]",
+      "abstained": false,
+      "best_dense": 0.8608335508793129,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_travel_expenses_policy_2021.pdf",
+          14
+        ],
+        [
+          "acme_travel_expenses_policy_2025.pdf",
+          15
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.1,
+        "keyword_ms": 4.1,
+        "fuse_ms": 2.3,
+        "retrieve_ms": 14.6,
+        "generate_ms": 24.4,
+        "total_ms": 58.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q014",
+      "type": "single",
+      "question": "How much does standard delivery cost?",
+      "key_facts": [
+        "£4.95"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 7
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 7: Standard delivery within mainland UK costs £4.95 per order and takes 3 to 5 working days. Orders with a value of £75 or more, excluding VAT, qualify for free standard delivery. Next-day delivery is available for £12.50 on orders placed before 14:00. [1]",
+      "abstained": false,
+      "best_dense": 0.8571598072465867,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          7
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.8,
+        "keyword_ms": 3.2,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 14.9,
+        "generate_ms": 12.0,
+        "total_ms": 43.0
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q015",
+      "type": "single",
+      "question": "What is the minimum order value for free standard delivery?",
+      "key_facts": [
+        "£75"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 7
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 7: Standard delivery within mainland UK costs £4.95 per order and takes 3 to 5 working days. Orders with a value of £75 or more, excluding VAT, qualify for free standard delivery. Next-day delivery is available for £12.50 on orders placed before 14:00. [1]",
+      "abstained": false,
+      "best_dense": 0.84334042518771,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          7
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 10.9,
+        "keyword_ms": 3.3,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 17.1,
+        "generate_ms": 11.4,
+        "total_ms": 42.9
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q016",
+      "type": "single",
+      "question": "How quickly must customer complaints be acknowledged?",
+      "key_facts": [
+        "2 working days"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 9
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 9: Every customer complaint must be acknowledged within 2 working days and resolved within 10 working days. If a complaint cannot be resolved in that time, the customer service team leader writes to the customer with a new target date and the reason for the delay. [1]",
+      "abstained": false,
+      "best_dense": 0.8728954802681603,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          9
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.9,
+        "keyword_ms": 2.3,
+        "fuse_ms": 2.0,
+        "retrieve_ms": 13.2,
+        "generate_ms": 9.9,
+        "total_ms": 36.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q017",
+      "type": "single",
+      "question": "How long is the warranty on power tools?",
+      "key_facts": [
+        "12-month|12 months"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 15
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 15: Hand and power tools sold by Acme carry a 12-month warranty against manufacturing defects. Office furniture carries a 24-month warranty. Warranty claims require proof of purchase and are assessed by the returns team before a repair, replacement or credit is offered. [1]",
+      "abstained": false,
+      "best_dense": 0.8527547261576116,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          15
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.3,
+        "keyword_ms": 3.3,
+        "fuse_ms": 3.0,
+        "retrieve_ms": 14.7,
+        "generate_ms": 9.0,
+        "total_ms": 37.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q018",
+      "type": "single",
+      "question": "How many loyalty points are needed for a £5 voucher?",
+      "key_facts": [
+        "500 points"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 18
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 18: Members of the Acme Rewards scheme earn 1 point for every £1 spent on catalogue items. Every 500 points can be exchanged for a £5 voucher. Points expire 18 months after they are earned. [1]",
+      "abstained": false,
+      "best_dense": 0.8437611652069013,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          18
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.8,
+        "keyword_ms": 2.7,
+        "fuse_ms": 2.2,
+        "retrieve_ms": 13.8,
+        "generate_ms": 9.2,
+        "total_ms": 36.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q019",
+      "type": "single",
+      "question": "What are the opening hours of the customer service desk on Saturday?",
+      "key_facts": [
+        "9:00 to 13:00"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 21
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 21: The customer service desk is open Monday to Friday from 8:00 to 18:00 and on Saturday from 9:00 to 13:00. The desk is closed on Sundays and on UK bank holidays. [1]\nacme_customer_service_handbook_2025.pdf, p. 30: Customers must report damaged or missing items within 48 hours of delivery, with photographs of the packaging and the damage. Reports made after 48 hours are handled as warranty claims instead. [2]",
+      "abstained": false,
+      "best_dense": 0.8799872267838934,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          21
+        ],
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          30
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.5,
+        "keyword_ms": 4.5,
+        "fuse_ms": 3.1,
+        "retrieve_ms": 17.1,
+        "generate_ms": 22.1,
+        "total_ms": 53.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q020",
+      "type": "single",
+      "question": "Until when can an order be cancelled free of charge?",
+      "key_facts": [
+        "before it is dispatched|before dispatch"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 25
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 25: An order can be cancelled free of charge at any time before it is dispatched. After dispatch the order cannot be cancelled and is handled as a return instead. [1]",
+      "abstained": false,
+      "best_dense": 0.8635720788163649,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          25
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.1,
+        "keyword_ms": 3.1,
+        "fuse_ms": 2.2,
+        "retrieve_ms": 13.4,
+        "generate_ms": 12.4,
+        "total_ms": 41.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q021",
+      "type": "single",
+      "question": "Within what time must damaged items be reported?",
+      "key_facts": [
+        "48 hours"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 30
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 30: Customers must report damaged or missing items within 48 hours of delivery, with photographs of the packaging and the damage. Reports made after 48 hours are handled as warranty claims instead. [1]\nacme_customer_service_handbook_2025.pdf, p. 9: Every customer complaint must be acknowledged within 2 working days and resolved within 10 working days. If a complaint cannot be resolved in that time, the customer service team leader writes to the customer with a new target date and the reason for the delay. [2]",
+      "abstained": false,
+      "best_dense": 0.8778301120753533,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          30
+        ],
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          9
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.0,
+        "keyword_ms": 3.1,
+        "fuse_ms": 1.9,
+        "retrieve_ms": 12.9,
+        "generate_ms": 15.4,
+        "total_ms": 42.5
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q022",
+      "type": "single",
+      "question": "What discount do trade account customers get on bulk orders?",
+      "key_facts": [
+        "10%"
+      ],
+      "gold": [
+        {
+          "document": "acme_customer_service_handbook_2025.pdf",
+          "page": 33
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_customer_service_handbook_2025.pdf, p. 33: Trade account customers receive a 10% discount on orders of 50 units or more of the same item. Trade accounts are approved by the credit control team and have a standard credit limit of £5,000. [1]",
+      "abstained": false,
+      "best_dense": 0.874936201490412,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_customer_service_handbook_2025.pdf",
+          33
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.7,
+        "keyword_ms": 4.2,
+        "fuse_ms": 2.2,
+        "retrieve_ms": 15.1,
+        "generate_ms": 10.8,
+        "total_ms": 39.7
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q023",
+      "type": "single",
+      "question": "How long is the probation period for new employees?",
+      "key_facts": [
+        "6 months|six months"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 3
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 3: New employees serve a probation period of 6 months. During probation the notice period on either side is one week. [1]",
+      "abstained": false,
+      "best_dense": 0.8692866760117253,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          3
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.1,
+        "keyword_ms": 2.4,
+        "fuse_ms": 2.1,
+        "retrieve_ms": 12.6,
+        "generate_ms": 10.7,
+        "total_ms": 37.0
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q024",
+      "type": "single",
+      "question": "How many hours is the standard working week?",
+      "key_facts": [
+        "37.5 hours"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 10
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 10: The standard working week is 37.5 hours, Monday to Friday. Core hours are 10:00 to 15:00, and staff agree their start and finish times with their line manager. [1]",
+      "abstained": false,
+      "best_dense": 0.853460229085532,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          10
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.6,
+        "keyword_ms": 3.1,
+        "fuse_ms": 3.3,
+        "retrieve_ms": 15.1,
+        "generate_ms": 11.8,
+        "total_ms": 41.7
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q025",
+      "type": "single",
+      "question": "For how many days can employees self-certify sickness absence?",
+      "key_facts": [
+        "7 calendar days|seven calendar days|7 days"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 14
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 14: Employees can self-certify sickness absence for up to 7 calendar days. From the eighth day a fit note from a doctor is required. Absence must be reported to the line manager by 9:30 on the first day. [1]",
+      "abstained": false,
+      "best_dense": 0.8794925891625729,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          14
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.0,
+        "keyword_ms": 3.7,
+        "fuse_ms": 2.5,
+        "retrieve_ms": 15.2,
+        "generate_ms": 11.9,
+        "total_ms": 43.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q026",
+      "type": "single",
+      "question": "What is the notice period for managers after probation?",
+      "key_facts": [
+        "three months|3 months"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 22
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 22: After probation, the notice period is one month for both the employee and the company, rising to three months for managers. [1]",
+      "abstained": false,
+      "best_dense": 0.8664167705634263,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          22
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.9,
+        "keyword_ms": 4.5,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 15.3,
+        "generate_ms": 22.1,
+        "total_ms": 53.2
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q027",
+      "type": "single",
+      "question": "How many days per week can office staff work remotely?",
+      "key_facts": [
+        "2 days|two days"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 40
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 40: Office-based staff may work remotely for up to 2 days per week, subject to their line manager's approval. Warehouse and trade counter roles are not eligible for remote working. [1]",
+      "abstained": false,
+      "best_dense": 0.8517413857119971,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          40
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.6,
+        "keyword_ms": 4.1,
+        "fuse_ms": 2.6,
+        "retrieve_ms": 14.3,
+        "generate_ms": 14.0,
+        "total_ms": 43.4
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q028",
+      "type": "single",
+      "question": "What discount do employees get on catalogue items?",
+      "key_facts": [
+        "15%"
+      ],
+      "gold": [
+        {
+          "document": "acme_employee_handbook_2025.pdf",
+          "page": 60
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_employee_handbook_2025.pdf, p. 60: Employees receive a 15% discount on catalogue items for personal use. The discount cannot be combined with trade account prices or used for resale. [1]",
+      "abstained": false,
+      "best_dense": 0.832595063661518,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_employee_handbook_2025.pdf",
+          60
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 2.7,
+        "fuse_ms": 3.0,
+        "retrieve_ms": 13.9,
+        "generate_ms": 12.7,
+        "total_ms": 42.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q029",
+      "type": "single",
+      "question": "What is the minimum password length for company systems?",
+      "key_facts": [
+        "14 characters"
+      ],
+      "gold": [
+        {
+          "document": "acme_it_security_policy.pdf",
+          "page": 5
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_it_security_policy.pdf, p. 5: Passwords for company systems must be at least 14 characters long and must not be reused across systems. A password manager approved by the IT team should be used to store them. [1]",
+      "abstained": false,
+      "best_dense": 0.8495428879783438,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_it_security_policy.pdf",
+          5
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.6,
+        "keyword_ms": 4.9,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 16.5,
+        "generate_ms": 11.4,
+        "total_ms": 42.9
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q030",
+      "type": "single",
+      "question": "How quickly must suspected phishing emails be reported?",
+      "key_facts": [
+        "1 hour|one hour"
+      ],
+      "gold": [
+        {
+          "document": "acme_it_security_policy.pdf",
+          "page": 12
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_it_security_policy.pdf, p. 12: Suspected phishing emails must be reported to the IT service desk within 1 hour using the Report Phishing button in the mail client. Do not forward the email to colleagues. [1]",
+      "abstained": false,
+      "best_dense": 0.8854315947715039,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_it_security_policy.pdf",
+          12
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.9,
+        "keyword_ms": 3.1,
+        "fuse_ms": 2.7,
+        "retrieve_ms": 14.7,
+        "generate_ms": 11.1,
+        "total_ms": 54.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q031",
+      "type": "single",
+      "question": "Which tool is used for laptop disk encryption?",
+      "key_facts": [
+        "BitLocker"
+      ],
+      "gold": [
+        {
+          "document": "acme_it_security_policy.pdf",
+          "page": 15
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_it_security_policy.pdf, p. 15: All company laptops must have full-disk encryption enabled with BitLocker before they are issued to staff. [1]\nacme_it_security_policy.pdf, p. 12: Suspected phishing emails must be reported to the IT service desk within 1 hour using the Report Phishing button in the mail client. Do not forward the email to colleagues. [2]",
+      "abstained": false,
+      "best_dense": 0.8406508350216991,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_it_security_policy.pdf",
+          15
+        ],
+        [
+          "acme_it_security_policy.pdf",
+          12
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 3.9,
+        "fuse_ms": 2.9,
+        "retrieve_ms": 14.9,
+        "generate_ms": 18.0,
+        "total_ms": 49.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q032",
+      "type": "single",
+      "question": "How long are security logs retained?",
+      "key_facts": [
+        "13 months"
+      ],
+      "gold": [
+        {
+          "document": "acme_it_security_policy.pdf",
+          "page": 25
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_it_security_policy.pdf, p. 25: Security logs are retained for 13 months and then deleted automatically. [1]",
+      "abstained": false,
+      "best_dense": 0.894783265685448,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_it_security_policy.pdf",
+          25
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.5,
+        "keyword_ms": 3.1,
+        "fuse_ms": 3.0,
+        "retrieve_ms": 14.6,
+        "generate_ms": 9.0,
+        "total_ms": 39.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q033",
+      "type": "single",
+      "question": "How often must forklift licences be renewed?",
+      "key_facts": [
+        "3 years|three years"
+      ],
+      "gold": [
+        {
+          "document": "acme_health_safety_manual.pdf",
+          "page": 9
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_health_safety_manual.pdf, p. 9: Forklift operators must hold a valid licence, renewed every 3 years through refresher training and a practical test. [1]",
+      "abstained": false,
+      "best_dense": 0.8759848865819273,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_health_safety_manual.pdf",
+          9
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.5,
+        "keyword_ms": 2.6,
+        "fuse_ms": 2.5,
+        "retrieve_ms": 13.7,
+        "generate_ms": 12.3,
+        "total_ms": 41.8
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q034",
+      "type": "single",
+      "question": "How often are fire evacuation drills held?",
+      "key_facts": [
+        "twice a year"
+      ],
+      "gold": [
+        {
+          "document": "acme_health_safety_manual.pdf",
+          "page": 20
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_health_safety_manual.pdf, p. 20: A fire evacuation drill is held at every site twice a year, and the results are recorded in the site safety log. [1]",
+      "abstained": false,
+      "best_dense": 0.8641458343251521,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_health_safety_manual.pdf",
+          20
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.6,
+        "keyword_ms": 15.4,
+        "fuse_ms": 2.3,
+        "retrieve_ms": 26.2,
+        "generate_ms": 14.2,
+        "total_ms": 55.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q035",
+      "type": "single",
+      "question": "How many first aiders are required per employees on shift?",
+      "key_facts": [
+        "50 employees"
+      ],
+      "gold": [
+        {
+          "document": "acme_health_safety_manual.pdf",
+          "page": 27
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_health_safety_manual.pdf, p. 27: Every site must have at least one trained first aider for every 50 employees on shift. [1]\nacme_employee_handbook_2025.pdf, p. 14: Employees can self-certify sickness absence for up to 7 calendar days. From the eighth day a fit note from a doctor is required. Absence must be reported to the line manager by 9:30 on the first day. [2]",
+      "abstained": false,
+      "best_dense": 0.8490370099495231,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_health_safety_manual.pdf",
+          27
+        ],
+        [
+          "acme_employee_handbook_2025.pdf",
+          14
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.6,
+        "keyword_ms": 3.9,
+        "fuse_ms": 2.8,
+        "retrieve_ms": 14.3,
+        "generate_ms": 17.2,
+        "total_ms": 45.7
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q036",
+      "type": "single",
+      "question": "What is the cut-off time for inbound deliveries at the warehouse?",
+      "key_facts": [
+        "15:00"
+      ],
+      "gold": [
+        {
+          "document": "acme_warehouse_operations_manual.pdf",
+          "page": 6
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_warehouse_operations_manual.pdf, p. 6: Inbound deliveries are accepted until 15:00 on working days. Deliveries arriving after the cut-off are booked in the next morning. [1]\nacme_health_safety_manual.pdf, p. 33: High-visibility vests and safety boots must be worn at all times in the warehouse loading areas. [2]",
+      "abstained": false,
+      "best_dense": 0.8711575762676638,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_warehouse_operations_manual.pdf",
+          6
+        ],
+        [
+          "acme_health_safety_manual.pdf",
+          33
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.4,
+        "keyword_ms": 2.6,
+        "fuse_ms": 3.1,
+        "retrieve_ms": 15.1,
+        "generate_ms": 16.8,
+        "total_ms": 56.5
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q037",
+      "type": "single",
+      "question": "How often are A-class items cycle counted?",
+      "key_facts": [
+        "every week|weekly"
+      ],
+      "gold": [
+        {
+          "document": "acme_warehouse_operations_manual.pdf",
+          "page": 22
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_warehouse_operations_manual.pdf, p. 22: Fast-moving A-class items are cycle counted every week; B-class items every month and C-class items every quarter. [1]",
+      "abstained": false,
+      "best_dense": 0.8489319274491711,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_warehouse_operations_manual.pdf",
+          22
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 12.2,
+        "keyword_ms": 6.6,
+        "fuse_ms": 3.1,
+        "retrieve_ms": 21.9,
+        "generate_ms": 11.6,
+        "total_ms": 53.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q038",
+      "type": "single",
+      "question": "What is the picking accuracy target?",
+      "key_facts": [
+        "99.5%"
+      ],
+      "gold": [
+        {
+          "document": "acme_warehouse_operations_manual.pdf",
+          "page": 30
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_warehouse_operations_manual.pdf, p. 30: The picking accuracy target for every shift is 99.5%, measured from customer-reported picking errors. [1]",
+      "abstained": false,
+      "best_dense": 0.8511238366431881,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_warehouse_operations_manual.pdf",
+          30
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.6,
+        "keyword_ms": 2.8,
+        "fuse_ms": 2.6,
+        "retrieve_ms": 12.9,
+        "generate_ms": 13.8,
+        "total_ms": 47.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q039",
+      "type": "single",
+      "question": "How much does the ACME-DESK-120 office desk cost?",
+      "key_facts": [
+        "£189"
+      ],
+      "gold": [
+        {
+          "document": "acme_product_catalogue_2025.pdf",
+          "page": 17
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_product_catalogue_2025.pdf, p. 17: ACME-DESK-120 Office desk, 120 cm wide, beech finish. Price: £189.00 excluding VAT. [1]",
+      "abstained": false,
+      "best_dense": 0.8864249290744671,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_product_catalogue_2025.pdf",
+          17
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.0,
+        "keyword_ms": 2.8,
+        "fuse_ms": 3.3,
+        "retrieve_ms": 15.0,
+        "generate_ms": 12.8,
+        "total_ms": 47.0
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q040",
+      "type": "single",
+      "question": "What is the price of the S3 safety boots?",
+      "key_facts": [
+        "£64.50"
+      ],
+      "gold": [
+        {
+          "document": "acme_product_catalogue_2025.pdf",
+          "page": 58
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_product_catalogue_2025.pdf, p. 58: ACME-BOOT-S3 Safety boots, S3 rated, steel toe cap, sizes 5 to 13. Price: £64.50 excluding VAT. [1]",
+      "abstained": false,
+      "best_dense": 0.8552704618158233,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_product_catalogue_2025.pdf",
+          58
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.8,
+        "keyword_ms": 2.9,
+        "fuse_ms": 3.3,
+        "retrieve_ms": 14.0,
+        "generate_ms": 24.6,
+        "total_ms": 55.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q041",
+      "type": "single",
+      "question": "How much does the Acme Inventory Pro licence cost?",
+      "key_facts": [
+        "£299"
+      ],
+      "gold": [
+        {
+          "document": "acme_product_catalogue_2025.pdf",
+          "page": 88
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_product_catalogue_2025.pdf, p. 88: ACME-SW-INV Acme Inventory Pro software licence for one warehouse site. Price: £299.00 per year. Delivered as a licence key by email. [1]",
+      "abstained": false,
+      "best_dense": 0.8758096594599345,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_product_catalogue_2025.pdf",
+          88
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 2.5,
+        "fuse_ms": 2.2,
+        "retrieve_ms": 12.9,
+        "generate_ms": 17.2,
+        "total_ms": 46.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q042",
+      "type": "single",
+      "question": "Within how many days does Acme pay supplier invoices?",
+      "key_facts": [
+        "45 days"
+      ],
+      "gold": [
+        {
+          "document": "acme_supplier_code_of_conduct.pdf",
+          "page": 6
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_supplier_code_of_conduct.pdf, p. 6: Acme pays approved supplier invoices within 45 days of the invoice date. [1]",
+      "abstained": false,
+      "best_dense": 0.882535167088577,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_supplier_code_of_conduct.pdf",
+          6
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 12.6,
+        "keyword_ms": 4.4,
+        "fuse_ms": 34.2,
+        "retrieve_ms": 51.2,
+        "generate_ms": 10.5,
+        "total_ms": 89.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q043",
+      "type": "single",
+      "question": "How quickly must subject access requests be answered?",
+      "key_facts": [
+        "one month"
+      ],
+      "gold": [
+        {
+          "document": "acme_data_protection_policy.pdf",
+          "page": 8
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_data_protection_policy.pdf, p. 8: Subject access requests must be answered within one month of receipt. [1]",
+      "abstained": false,
+      "best_dense": 0.8538516996260264,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_data_protection_policy.pdf",
+          8
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 3.1,
+        "fuse_ms": 3.3,
+        "retrieve_ms": 14.5,
+        "generate_ms": 10.9,
+        "total_ms": 51.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q044",
+      "type": "single",
+      "question": "How long is CCTV footage kept?",
+      "key_facts": [
+        "31 days"
+      ],
+      "gold": [
+        {
+          "document": "acme_data_protection_policy.pdf",
+          "page": 19
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_data_protection_policy.pdf, p. 19: CCTV footage from Acme sites is kept for 31 days and then overwritten, unless it is needed for an investigation. [1]",
+      "abstained": false,
+      "best_dense": 0.8559322443773906,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_data_protection_policy.pdf",
+          19
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.3,
+        "keyword_ms": 4.3,
+        "fuse_ms": 4.2,
+        "retrieve_ms": 17.8,
+        "generate_ms": 13.8,
+        "total_ms": 49.8
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q045",
+      "type": "single",
+      "question": "Since when has Acme been certified to ISO 9001?",
+      "key_facts": [
+        "2016"
+      ],
+      "gold": [
+        {
+          "document": "acme_quality_manual.pdf",
+          "page": 4
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_quality_manual.pdf, p. 4: Acme Supplies Ltd has been certified to ISO 9001 since 2016. [1]",
+      "abstained": false,
+      "best_dense": 0.8606466735942603,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_quality_manual.pdf",
+          4
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 10.5,
+        "keyword_ms": 5.3,
+        "fuse_ms": 3.5,
+        "retrieve_ms": 19.2,
+        "generate_ms": 14.6,
+        "total_ms": 59.9
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q046",
+      "type": "single",
+      "question": "Within how many working days must a non-conformance report be closed?",
+      "key_facts": [
+        "20 working days"
+      ],
+      "gold": [
+        {
+          "document": "acme_quality_manual.pdf",
+          "page": 19
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_quality_manual.pdf, p. 19: A non-conformance report must be closed within 20 working days, including a root-cause analysis and corrective action. [1]",
+      "abstained": false,
+      "best_dense": 0.8959572624427654,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_quality_manual.pdf",
+          19
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 9.9,
+        "keyword_ms": 3.6,
+        "fuse_ms": 2.7,
+        "retrieve_ms": 16.2,
+        "generate_ms": 13.1,
+        "total_ms": 46.1
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q047",
+      "type": "single",
+      "question": "What are the opening hours of the Leeds trade counter?",
+      "key_facts": [
+        "7:30 to 16:30"
+      ],
+      "gold": [
+        {
+          "document": "acme_trade_counter_faq.md",
+          "page": 1
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_trade_counter_faq.md, p. 1: The Leeds trade counter is open from 7:30 to 16:30 on weekdays. It is closed at weekends. [1]\nacme_employee_handbook_2025.pdf, p. 10: The standard working week is 37.5 hours, Monday to Friday. Core hours are 10:00 to 15:00, and staff agree their start and finish times with their line manager. [2]",
+      "abstained": false,
+      "best_dense": 0.901888669389373,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_trade_counter_faq.md",
+          1
+        ],
+        [
+          "acme_employee_handbook_2025.pdf",
+          10
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 0.5,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 7.7,
+        "keyword_ms": 4.3,
+        "fuse_ms": 2.4,
+        "retrieve_ms": 14.4,
+        "generate_ms": 24.5,
+        "total_ms": 53.2
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q048",
+      "type": "single",
+      "question": "When do new starters receive their building pass?",
+      "key_facts": [
+        "first day"
+      ],
+      "gold": [
+        {
+          "document": "acme_onboarding_checklist.txt",
+          "page": 1
+        }
+      ],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "acme_onboarding_checklist.txt, p. 1: New starters receive their laptop and building pass on their first day from the IT service desk. [1]",
+      "abstained": false,
+      "best_dense": 0.8516626298787683,
+      "recall": 1.0,
+      "rr": 1.0,
+      "recall3": 1.0,
+      "cited_pages": [
+        [
+          "acme_onboarding_checklist.txt",
+          1
+        ]
+      ],
+      "cites_gold": true,
+      "cite_precision": 1.0,
+      "keyfacts_ok": true,
+      "timings": {
+        "dense_ms": 8.1,
+        "keyword_ms": 2.3,
+        "fuse_ms": 3.1,
+        "retrieve_ms": 13.5,
+        "generate_ms": 11.4,
+        "total_ms": 40.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q049",
+      "type": "unanswerable",
+      "question": "What is the Wi-Fi password for the Leeds warehouse?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents. Closest sections: acme_trade_counter_faq.md (Trade counter FAQ); acme_it_security_policy.pdf (IT Security Policy > 2.2 Passwords); acme_product_catalogue_2025.pdf (Product Catalogue 2025 > Digital products).",
+      "abstained": true,
+      "best_dense": 0.8018756936278243,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 2.6,
+        "fuse_ms": 2.5,
+        "retrieve_ms": 13.3,
+        "generate_ms": 0.0,
+        "total_ms": 28.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q050",
+      "type": "unanswerable",
+      "question": "Does Acme offer pet insurance to employees?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents.",
+      "abstained": true,
+      "best_dense": 0.836169326481906,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 7.5,
+        "keyword_ms": 2.8,
+        "fuse_ms": 2.4,
+        "retrieve_ms": 12.8,
+        "generate_ms": 4.8,
+        "total_ms": 32.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q051",
+      "type": "unanswerable",
+      "question": "What was the revenue of Acme Supplies Ltd in 2024?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents. Closest sections: acme_product_catalogue_2025.pdf (Product Catalogue 2025 > Digital products); acme_customer_service_handbook_2025.pdf (Customer Service Handbook > 7.1 Acme Rewards loyalty scheme); acme_supplier_newsletter_q3_2025.pdf (Supplier Newsletter, Third Quarter 2025 > Updates from the returns desk).",
+      "abstained": true,
+      "best_dense": 0.818332519662074,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 9.1,
+        "keyword_ms": 2.5,
+        "fuse_ms": 2.7,
+        "retrieve_ms": 14.2,
+        "generate_ms": 0.0,
+        "total_ms": 31.5
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q052",
+      "type": "unanswerable",
+      "question": "Who is the chief executive of Acme Supplies Ltd?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents. Closest sections: acme_product_catalogue_2025.pdf (Product Catalogue 2025 > Digital products); acme_quality_manual.pdf (Quality Manual > 1.2 Certification); acme_customer_service_handbook_2025.pdf (Customer Service Handbook > 7.1 Acme Rewards loyalty scheme).",
+      "abstained": true,
+      "best_dense": 0.8129135397313594,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 7.8,
+        "keyword_ms": 2.9,
+        "fuse_ms": 2.0,
+        "retrieve_ms": 12.7,
+        "generate_ms": 0.0,
+        "total_ms": 29.3
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q053",
+      "type": "unanswerable",
+      "question": "How many parking spaces are there at the head office?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents. Closest sections: acme_product_catalogue_2025.pdf (Product Catalogue 2025 > Office desks); acme_employee_handbook_2025.pdf (Employee Handbook > 11.2 Remote working); acme_product_catalogue_2025.pdf (Product Catalogue 2025 > Seating).",
+      "abstained": true,
+      "best_dense": 0.7662506492080652,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 7.6,
+        "keyword_ms": 2.5,
+        "fuse_ms": 3.1,
+        "retrieve_ms": 13.2,
+        "generate_ms": 0.0,
+        "total_ms": 27.6
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q054",
+      "type": "unanswerable",
+      "question": "What is the dress code for the Christmas party?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents. Closest sections: acme_product_catalogue_2025.pdf (Product Catalogue 2025 > 17. Workwear); acme_product_catalogue_2025.pdf (Product Catalogue 2025 > 24. Workwear); acme_product_catalogue_2025.pdf (Product Catalogue 2025 > 25. Tools).",
+      "abstained": true,
+      "best_dense": 0.7975252885098074,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 7.4,
+        "keyword_ms": 3.1,
+        "fuse_ms": 3.5,
+        "retrieve_ms": 13.9,
+        "generate_ms": 0.0,
+        "total_ms": 28.5
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    },
+    {
+      "id": "q055",
+      "type": "unanswerable",
+      "question": "Are employees allowed to bring their dogs to the office?",
+      "key_facts": [],
+      "gold": [],
+      "provenance": "synthetic: fact planted by corpus/generate.py; gold page checked by tests/test_corpus.py",
+      "answer": "I could not find this in the uploaded documents. Closest sections: acme_data_protection_policy.pdf (Data Protection Policy > 5.1 Personal data breaches); acme_data_protection_policy.pdf (Data Protection Policy); acme_product_catalogue_2025.pdf (Product Catalogue 2025 > 8. Office furniture).",
+      "abstained": true,
+      "best_dense": 0.8168400446202377,
+      "recall": null,
+      "rr": null,
+      "recall3": null,
+      "cited_pages": [],
+      "cites_gold": null,
+      "cite_precision": null,
+      "keyfacts_ok": null,
+      "timings": {
+        "dense_ms": 8.2,
+        "keyword_ms": 2.4,
+        "fuse_ms": 3.2,
+        "retrieve_ms": 13.8,
+        "generate_ms": 0.0,
+        "total_ms": 27.5
+      },
+      "usage": {},
+      "cost_usd": 0.0
+    }
+  ]
+}
