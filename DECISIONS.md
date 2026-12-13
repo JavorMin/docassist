@@ -193,4 +193,4 @@ Each entry: date / options / evidence / decision / what would change it.
 - **Why off by default:** locally, it would throttle the eval and evalbench, which call `/api/query` in bulk. Tested in `tests/test_hardening.py`.
 
 ## D-14 Out of scope by instruction
-Deployment, the demo video and the GIF, and anything that needs GitHub. The plan's P8 DONE WHEN ("a stranger can open the URL") is therefore not met.
+Deployment, the demo video and the GIF. The plan's P8 DONE WHEN ("a stranger can open the URL") is therefore not met.
