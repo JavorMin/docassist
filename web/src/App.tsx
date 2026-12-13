@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { chat, deleteDoc, getHealth, listDocs, retryDoc, uploadDocs } from "./api";
+import { Icon, LOGO } from "./icons";
 import type { Citation, Doc, Done, Health, Sources } from "./api";
 
 type Assistant = {
@@ -45,7 +46,7 @@ export default function App() {
   return (
     <div className="flex h-screen flex-col">
       <header className="flex items-center gap-3 border-b bg-white px-4 py-2">
-        <h1 className="font-semibold">docassist</h1>
+        <h1 className="flex items-center gap-2 font-semibold"><img src={LOGO} alt="" className="size-7" />docassist</h1>
         <span className="text-xs text-slate-500">answers cite the exact page and passage</span>
         {health && (
           <span className="ml-auto text-xs text-slate-500">
@@ -111,6 +112,7 @@ function Library({ docs, refresh, onError }: { docs: Doc[]; refresh: () => void;
         role="button"
         aria-label="Upload documents"
       >
+        <Icon name="upload" className="mx-auto mb-1 block! size-6 text-slate-400" />
         {uploading ? "Uploading..." : "Drop PDF, Markdown or TXT files here, or click to choose"}
         <input
           ref={input}
@@ -124,24 +126,27 @@ function Library({ docs, refresh, onError }: { docs: Doc[]; refresh: () => void;
           }}
         />
       </div>
-      <h2 className="px-3 text-xs font-semibold uppercase text-slate-500">
+      <h2 className="flex items-center gap-1.5 px-3 text-xs font-semibold uppercase text-slate-500">
+        <Icon name="cabinet" />
         Documents ({docs.length}, {docs.reduce((n, d) => n + d.n_pages, 0)} pages)
       </h2>
       <ul className="min-h-0 flex-1 overflow-y-auto px-3 py-2 text-sm">
         {docs.map((d) => (
           <li key={d.id} className="mb-2 rounded border p-2">
             <div className="flex items-start gap-2">
+              <Icon name="page" className="mt-0.5 size-4 text-slate-400" />
               <span className="min-w-0 flex-1 break-words font-medium" title={d.filename}>{d.filename}</span>
               {d.status === "failed" && (
-                <button className="text-xs text-blue-700 underline" onClick={() => act(retryDoc(d.id))}>retry</button>
+                <button className="inline-flex items-center gap-1.5 text-xs text-blue-700 underline" onClick={() => act(retryDoc(d.id))}><Icon name="retry" className="size-3.5" />retry</button>
               )}
               <button
                 className="text-xs text-slate-500 hover:text-red-700 disabled:opacity-30"
                 disabled={BUSY.slice(1).includes(d.status)}
                 onClick={() => act(deleteDoc(d.id))}
                 aria-label={`Delete ${d.filename}`}
+                title="Delete"
               >
-                delete
+                <Icon name="trash" />
               </button>
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
@@ -240,7 +245,7 @@ function Chat(props: {
             {props.noDocs && <p className="mb-3 text-amber-700">No documents are ready yet: upload some on the left.</p>}
             {EXAMPLES.map((e) => (
               <button key={e} className="mb-2 block w-full rounded border bg-white px-3 py-2 text-left hover:bg-slate-100" onClick={() => ask(e)}>
-                {e}
+                <Icon name="ask" className="mr-2 size-4 align-text-bottom text-slate-400" />{e}
               </button>
             ))}
           </div>
@@ -270,19 +275,19 @@ function Chat(props: {
           aria-label="Question"
         />
         {busy ? (
-          <button type="button" className="rounded border px-3" onClick={() => abort.current?.abort()}>Stop</button>
+          <button type="button" className="inline-flex items-center gap-1.5 rounded border px-3" onClick={() => abort.current?.abort()}><Icon name="stop" />Stop</button>
         ) : (
-          <button className="rounded bg-blue-600 px-4 text-white disabled:opacity-40" disabled={!q.trim()}>Ask</button>
+          <button className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 text-white disabled:opacity-40" disabled={!q.trim()}><Icon name="send" />Ask</button>
         )}
         <button
           type="button"
-          className="rounded border px-3 text-sm"
+          className="inline-flex items-center gap-1.5 rounded border px-3 text-sm"
           onClick={() => {
             setMsgs([]);
             setConv(null);
           }}
         >
-          New chat
+          <Icon name="newchat" />New chat
         </button>
       </form>
     </section>
@@ -321,7 +326,8 @@ function AnswerView({ m, active, onChip }: { m: Assistant; active: number | null
       </div>
       {m.error && <p className="mt-1 text-sm text-red-700">{m.error}</p>}
       {m.done && (
-        <button className="mt-2 text-xs text-slate-500 underline" onClick={() => setDebug(!debug)}>
+        <button className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-500 underline" onClick={() => setDebug(!debug)}>
+          <Icon name="search" className="size-3.5" />
           {debug ? "hide retrieval" : "show retrieval"}
         </button>
       )}
@@ -388,12 +394,12 @@ function Viewer({
   return (
     <aside className="flex min-h-0 flex-col border-l bg-white">
       <div className="flex items-center gap-2 border-b p-2 text-sm">
-        <button className="rounded border px-2" onClick={() => go(-1)} aria-label="Previous cited passage">&lt;</button>
+        <button className="rounded border p-1" onClick={() => go(-1)} aria-label="Previous cited passage"><Icon name="prev" className="block! size-4" /></button>
         <span className="min-w-0 flex-1 truncate">
           [{c.marker}] <b>{c.document}</b>, page {c.page}
           {!c.verified && <span className="ml-1 text-amber-700">(quote not verified)</span>}
         </span>
-        <button className="rounded border px-2" onClick={() => go(1)} aria-label="Next cited passage">&gt;</button>
+        <button className="rounded border p-1" onClick={() => go(1)} aria-label="Next cited passage"><Icon name="next" className="block! size-4" /></button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto bg-slate-100 p-2">
         <img key={c.image_url} src={c.image_url} alt={`${c.document} page ${c.page} with the cited passage highlighted`} className="mx-auto shadow" />

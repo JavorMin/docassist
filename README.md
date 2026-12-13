@@ -1,13 +1,13 @@
 <div align="center">
 
-# docassist
+<picture><img src="docs/banner.svg" width="100%" alt="docassist. Ask a question. Get the answer, the page, and the exact text."></picture>
 
 **Ask a question about your company documents. Get an answer with the source page and the exact text in a highlight.**
 
-[![ci](https://github.com/JavorMin/docassist/actions/workflows/ci.yml/badge.svg)](https://github.com/JavorMin/docassist/actions/workflows/ci.yml)
-![Python 3.12](https://img.shields.io/badge/Python-3.12-1D4E89)
-![React 19](https://img.shields.io/badge/React-19-1D4E89)
-![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-5B6472)
+[![ci](https://img.shields.io/github/actions/workflow/status/JavorMin/docassist/ci.yml?branch=main&label=ci&style=flat-square&labelColor=37353E)](https://github.com/JavorMin/docassist/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-715A5A?style=flat-square&labelColor=37353E)
+![React 19](https://img.shields.io/badge/React-19-715A5A?style=flat-square&labelColor=37353E)
+![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-715A5A?style=flat-square&labelColor=37353E)
 
 ![The docassist window: a question, an answer with two citations, and the source page with the cited text in a highlight](docs/screenshot.jpg)
 
@@ -20,18 +20,26 @@
 
 ## Contents
 
-1. [Purpose](#1-purpose)
-2. [How the pipeline operates](#2-how-the-pipeline-operates)
-3. [Test results](#3-test-results)
-4. [Start the system](#4-start-the-system)
-5. [Use the system](#5-use-the-system)
-6. [Connect Claude](#6-connect-claude)
-7. [Do the tests](#7-do-the-tests)
-8. [API](#8-api)
-9. [Limits](#9-limits)
-10. [Files and documents](#10-files-and-documents)
+<table>
+<tr>
+<td align="center" width="20%"><a href="#1-purpose"><img src="docs/icons/find.svg" width="44" alt=""><br>Purpose</a></td>
+<td align="center" width="20%"><a href="#2-how-the-pipeline-operates"><img src="docs/icons/split.svg" width="44" alt=""><br>How the pipeline operates</a></td>
+<td align="center" width="20%"><a href="#3-test-results"><img src="docs/icons/target.svg" width="44" alt=""><br>Test results</a></td>
+<td align="center" width="20%"><a href="#4-start-the-system"><img src="docs/icons/terminal.svg" width="44" alt=""><br>Start the system</a></td>
+<td align="center" width="20%"><a href="#5-use-the-system"><img src="docs/icons/ask.svg" width="44" alt=""><br>Use the system</a></td>
+</tr>
+<tr>
+<td align="center" width="20%"><a href="#6-connect-claude"><img src="docs/icons/plug.svg" width="44" alt=""><br>Connect Claude</a></td>
+<td align="center" width="20%"><a href="#7-do-the-tests"><img src="docs/icons/flask.svg" width="44" alt=""><br>Do the tests</a></td>
+<td align="center" width="20%"><a href="#8-api"><img src="docs/icons/braces.svg" width="44" alt=""><br>API</a></td>
+<td align="center" width="20%"><a href="#9-limits"><img src="docs/icons/nopage.svg" width="44" alt=""><br>Limits</a></td>
+<td align="center" width="20%"><a href="#10-files-and-documents"><img src="docs/icons/cabinet.svg" width="44" alt=""><br>Files and documents</a></td>
+</tr>
+</table>
 
-## 1. Purpose
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
+
+## <picture><img src="docs/icons/find.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;1. Purpose
 
 A language model can give a wrong answer that looks correct. A person cannot find the error quickly without the source.
 
@@ -42,7 +50,7 @@ docassist solves this problem in two ways:
 
 The demo data is 14 documents with 542 pages. All documents are synthetic. They describe a fictional company, Acme Supplies Ltd.
 
-## 2. How the pipeline operates
+## <picture><img src="docs/icons/split.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;2. How the pipeline operates
 
 ![Pipeline diagram: the system checks, parses and indexes files. A question searches the index. A gate stops weak matches before the AI step.](docs/architecture.svg)
 
@@ -66,7 +74,7 @@ The demo data is 14 documents with 542 pages. All documents are synthetic. They 
 | 4. Map | `app/answer.py` | Compares each cited text with the stored chunk. Then it finds the page and the character positions. |
 | 5. Highlight | `app/render.py` | Draws the page as an image with a highlight on the cited text. |
 
-## 3. Test results
+## <picture><img src="docs/icons/target.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;3. Test results
 
 Date of the test: 2026-12-13. The test used a clean copy of this repository and the offline mode.
 
@@ -88,7 +96,9 @@ The evaluation set has 55 questions. The evidence gate stopped 6 of the 7 questi
 > [!NOTE]
 > The synthetic documents are easy to search. Thus these results show that the pipeline operates. They do not predict the results with real documents.
 
-## 4. Start the system
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
+
+## <picture><img src="docs/icons/terminal.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;4. Start the system
 
 You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version.
 
@@ -126,7 +136,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version
 
 6. Open <http://127.0.0.1:8101> in a browser.
 
-## 5. Use the system
+## <picture><img src="docs/icons/ask.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;5. Use the system
 
 1. Click the example question **What is the refund policy?**
 2. Read the answer.
@@ -136,7 +146,7 @@ You must have [uv](https://docs.astral.sh/uv/) and Node 20.19 or a later version
 
 To add your documents, drop PDF, MD or TXT files on the left panel.
 
-## 6. Connect Claude
+## <picture><img src="docs/icons/plug.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;6. Connect Claude
 
 > [!CAUTION]
 > Claude calls cost money. The estimate is $0.02 to $0.04 for each question. This value is not a measurement.
@@ -149,7 +159,7 @@ Before you put the system on a public address, set `DEMO_GUARD=true`. This setti
 
 `.env.example` gives a description of each setting.
 
-## 7. Do the tests
+## <picture><img src="docs/icons/flask.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;7. Do the tests
 
 | Task | Command |
 |---|---|
@@ -162,7 +172,7 @@ Before you put the system on a public address, set `DEMO_GUARD=true`. This setti
 
 In the comparison, all 9 configurations found the correct page. Thus the selection uses cost and time. The hybrid mode without a reranker took 17 ms. The reranker took 665 ms.
 
-## 8. API
+## <picture><img src="docs/icons/braces.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;8. API
 
 | Method | Path | Function |
 |---|---|---|
@@ -184,7 +194,7 @@ curl -X POST http://127.0.0.1:8101/api/query \
 
 Each answer contains `mode`, `citations` (document, page, quote, character positions), `retrieved` (chunks and scores), `timings_ms` and `cost_usd`.
 
-## 9. Limits
+## <picture><img src="docs/icons/nopage.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;9. Limits
 
 - **The live Claude path has no real test.** The tests use a simulated API.
 - The offline program gives an incomplete answer to 3 of the 48 questions. These questions have two parts.
@@ -195,7 +205,7 @@ Each answer contains `mode`, `citations` (document, page, quote, character posit
 - The local Qdrant mode lets only one process use a data folder.
 - There is no hosted demo.
 
-## 10. Files and documents
+## <picture><img src="docs/icons/cabinet.svg" width="36" align="absmiddle" alt=""></picture>&nbsp;10. Files and documents
 
 ```text
 app/      server, parse, chunk, embed, search, answer, render
@@ -203,13 +213,15 @@ corpus/   demo documents and the program that makes them
 eval/     test questions, evaluation program, results
 web/      React user interface
 tests/    automatic tests
-docs/     diagram, screenshot, presentation
+docs/     banner, icons, diagram, screenshot, presentation
 ```
 
 - [Presentation (PDF)](docs/presentation.pdf): a short description of the project with pictures.
 - [DECISIONS.md](DECISIONS.md): each technical decision, the options and the data.
 
 **Related project:** [evalbench](https://github.com/JavorMin/evalbench) does tests on docassist through `/api/query`.
+
+<picture><img src="docs/divider.svg" width="100%" alt=""></picture>
 
 **Language:** This file follows the writing rules of ASD-STE100 Simplified Technical English. It has no formal STE certification.
 
