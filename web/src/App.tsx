@@ -45,11 +45,11 @@ export default function App() {
   const offline = health?.llm_mode === "offline";
   return (
     <div className="flex h-screen flex-col">
-      <header className="flex items-center gap-3 border-b bg-white px-4 py-2">
-        <h1 className="flex items-center gap-2 font-semibold"><img src={LOGO} alt="" className="size-7" />docassist</h1>
-        <span className="text-xs text-slate-500">answers cite the exact page and passage</span>
+      <header className="flex items-center gap-3 border-b-4 border-brand-600 bg-slate-800 px-4 py-2 text-white">
+        <h1 className="flex items-center gap-2 text-lg font-semibold"><img src={LOGO} alt="" className="size-7" />docassist</h1>
+        <span className="text-xs text-slate-300">answers cite the exact page and passage</span>
         {health && (
-          <span className="ml-auto text-xs text-slate-500">
+          <span className="ml-auto text-xs text-slate-300">
             {health.llm_mode === "claude" ? `Claude: ${health.model}` : "LLM: offline stand-in"} | retrieval: {health.retrieval_mode}
           </span>
         )}
@@ -97,7 +97,7 @@ function Library({ docs, refresh, onError }: { docs: Doc[]; refresh: () => void;
   return (
     <aside className="flex min-h-0 flex-col border-r bg-white">
       <div
-        className={`m-3 cursor-pointer rounded border-2 border-dashed p-4 text-center text-sm ${drag ? "border-blue-500 bg-blue-50" : "border-slate-300"}`}
+        className={`m-3 cursor-pointer rounded border-2 border-dashed p-4 text-center text-sm ${drag ? "border-brand-500 bg-brand-50" : "border-slate-300"}`}
         onClick={() => input.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
@@ -137,7 +137,7 @@ function Library({ docs, refresh, onError }: { docs: Doc[]; refresh: () => void;
               <Icon name="page" className="mt-0.5 size-4 text-slate-400" />
               <span className="min-w-0 flex-1 break-words font-medium" title={d.filename}>{d.filename}</span>
               {d.status === "failed" && (
-                <button className="inline-flex items-center gap-1.5 text-xs text-blue-700 underline" onClick={() => act(retryDoc(d.id))}><Icon name="retry" className="size-3.5" />retry</button>
+                <button className="inline-flex items-center gap-1.5 text-xs text-brand-700 underline" onClick={() => act(retryDoc(d.id))}><Icon name="retry" className="size-3.5" />retry</button>
               )}
               <button
                 className="text-xs text-slate-500 hover:text-red-700 disabled:opacity-30"
@@ -160,7 +160,7 @@ function Library({ docs, refresh, onError }: { docs: Doc[]; refresh: () => void;
             </div>
             {BUSY.includes(d.status) && (
               <div className="mt-1 h-1.5 rounded bg-slate-200" aria-label={`progress ${Math.round(d.progress * 100)}%`}>
-                <div className="h-1.5 rounded bg-blue-500 transition-all" style={{ width: `${Math.max(3, d.progress * 100)}%` }} />
+                <div className="h-1.5 rounded bg-brand-500 transition-all" style={{ width: `${Math.max(3, d.progress * 100)}%` }} />
               </div>
             )}
             {d.error && <p className="mt-1 text-xs text-red-700">{d.error}</p>}
@@ -172,7 +172,7 @@ function Library({ docs, refresh, onError }: { docs: Doc[]; refresh: () => void;
 }
 
 function StatusBadge({ status }: { status: Doc["status"] }) {
-  const color = status === "ready" ? "bg-green-100 text-green-800" : status === "failed" ? "bg-red-100 text-red-800" : "bg-blue-100 text-blue-800";
+  const color = status === "ready" ? "bg-green-100 text-green-800" : status === "failed" ? "bg-red-100 text-red-800" : "bg-brand-100 text-brand-800";
   return <span className={`rounded px-1 ${color}`}>{status}</span>;
 }
 
@@ -252,7 +252,7 @@ function Chat(props: {
         )}
         {msgs.map((m, i) =>
           m.role === "user" ? (
-            <div key={i} className="mb-3 ml-auto max-w-[80%] rounded-lg bg-blue-600 px-3 py-2 text-white">{m.text}</div>
+            <div key={i} className="mb-3 ml-auto max-w-[80%] rounded-lg bg-brand-600 px-3 py-2 text-white">{m.text}</div>
           ) : (
             <AnswerView key={i} m={m} active={selected?.msg === i ? selected.marker : null} onChip={(mk) => onSelect(i, mk)} />
           ),
@@ -277,7 +277,7 @@ function Chat(props: {
         {busy ? (
           <button type="button" className="inline-flex items-center gap-1.5 rounded border px-3" onClick={() => abort.current?.abort()}><Icon name="stop" />Stop</button>
         ) : (
-          <button className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 text-white disabled:opacity-40" disabled={!q.trim()}><Icon name="send" />Ask</button>
+          <button className="inline-flex items-center gap-1.5 rounded bg-brand-600 px-4 text-white disabled:opacity-40" disabled={!q.trim()}><Icon name="send" />Ask</button>
         )}
         <button
           type="button"
